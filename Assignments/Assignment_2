@@ -1,0 +1,141 @@
+Task-1
+Build a Stream pipeline to calculate the number of passed students, highest mark, and average mark.
+
+import java.util.ArrayList;
+import java.util.List;
+
+record Student(int studentId, String name, int marks) {}
+
+public class Main {
+    public static void main(String[] args) {
+        List<Student> students = new ArrayList<>();
+
+        students.add(new Student(101, "Aarav", 85));
+        students.add(new Student(102, "Diya", 45));
+        students.add(new Student(103, "Kavin", 78));
+        students.add(new Student(104, "Meera", 32));
+        students.add(new Student(105, "Rahul", 95));
+        students.add(new Student(106, "Sneha", 50));
+        students.add(new Student(107, "Vikram", 49));
+        students.add(new Student(108, "Ananya", 90));
+        students.add(new Student(109, "Arjun", 84));
+        students.add(new Student(110, "Nisha", 67));
+
+        long passedStudents = students.stream()
+                .filter(s -> s.marks() >= 50)
+                .count();
+
+        int highestMark = students.stream()
+                .mapToInt(Student::marks)
+                .max()
+                .orElse(0);
+
+        double averageMark = students.stream()
+                .mapToInt(Student::marks)
+                .average()
+                .orElse(0);
+
+        System.out.println("Passed Students: " + passedStudents);
+        System.out.println("Highest Mark: " + highestMark);
+        System.out.println("Average Mark: " + averageMark);
+    }
+}
+
+
+
+Task-2
+Use Optional to safely handle a student search that may return no result.
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+record Student(int studentId, String name, int marks) {}
+
+public class Main {
+    public static void main(String[] args) {
+
+        List<Student> students = new ArrayList<>();
+
+        students.add(new Student(101, "Aarav", 85));
+        students.add(new Student(102, "Diya", 45));
+        students.add(new Student(103, "Kavin", 78));
+        students.add(new Student(104, "Meera", 32));
+        students.add(new Student(105, "Rahul", 95));
+        students.add(new Student(106, "Sneha", 50));
+        students.add(new Student(107, "Vikram", 49));
+        students.add(new Student(108, "Ananya", 90));
+        students.add(new Student(109, "Arjun", 84));
+        students.add(new Student(110, "Nisha", 67));
+
+        int searchId = 105;
+
+        Optional<Student> student = students.stream()
+                .filter(s -> s.studentId() == searchId)
+                .findFirst();
+
+        student.ifPresentOrElse(
+                System.out::println,
+                () -> System.out.println("Student not found")
+        );
+    }
+}
+
+
+
+Task-3
+Create a text-block based report and use a switch expression to map marks to grades.
+
+import java.util.ArrayList;
+import java.util.List;
+
+record Student(int studentId, String name, int marks) {}
+
+public class Main {
+    public static void main(String[] args) {
+
+        List<Student> students = new ArrayList<>();
+
+        students.add(new Student(101, "Aarav", 85));
+        students.add(new Student(102, "Diya", 45));
+        students.add(new Student(103, "Kavin", 78));
+        students.add(new Student(104, "Meera", 32));
+        students.add(new Student(105, "Rahul", 95));
+        students.add(new Student(106, "Sneha", 50));
+        students.add(new Student(107, "Vikram", 49));
+        students.add(new Student(108, "Ananya", 90));
+        students.add(new Student(109, "Arjun", 84));
+        students.add(new Student(110, "Nisha", 67));
+
+        for (Student s : students) {
+
+            String grade = switch (s.marks() / 10) {
+                case 10, 9 -> "A";
+                case 8 -> "B";
+                case 7 -> "C";
+                case 6 -> "D";
+                case 5 -> "E";
+                default -> "F";
+            };
+
+            String report = """
+                    -------------------------
+                    Student Report
+                    -------------------------
+                    ID    : %d
+                    Name  : %s
+                    Marks : %d
+                    Grade : %s
+                    """.formatted(
+                    s.studentId(),
+                    s.name(),
+                    s.marks(),
+                    grade
+            );
+
+            System.out.println(report);
+        }
+    }
+}
+
+
