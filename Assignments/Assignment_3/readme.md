@@ -1,1 +1,10 @@
+REPOSITORY URL
+https://github.com/Prousika/StudentRecordApp
+
+Tasks:
+1. Create a Git repository for a student record application and add a README file.
+2. Create a feature branch, implement a small feature, commit the changes, and merge the branch.
+3. Create a deliberate merge conflict using two branches and document how you resolved it.
+4. Prepare a .gitignore suitable for a Java/Maven project.
+5. Connect to a remote repository and demonstrate push and pull operations.
 
