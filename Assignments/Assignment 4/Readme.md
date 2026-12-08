@@ -6,6 +6,8 @@ Assignment 4 — Maven, IDE, and Debugging
 5. Inspect a supplied or self-created stack trace and identify the exception type, likely source, and next debugging step.
 
 
+
+
 2. Add one external dependency and explain why the project requires it.   
 The JUnit 5 dependency was added to the pom.xml file to support unit testing.
 <dependency>
