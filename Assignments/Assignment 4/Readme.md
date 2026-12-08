@@ -6,9 +6,7 @@ Assignment 4 — Maven, IDE, and Debugging
 5. Inspect a supplied or self-created stack trace and identify the exception type, likely source, and next debugging step.
 
 
-
-
-2. Add one external dependency and explain why the project requires it.   
+Add one external dependency and explain why the project requires it.   
 The JUnit 5 dependency was added to the pom.xml file to support unit testing.
 <dependency>
     <groupId>org.junit.jupiter</groupId>
@@ -21,7 +19,7 @@ Why this dependency is required
 JUnit 5 is a widely used Java testing framework that helps developers write and execute unit tests. It allows individual methods and classes to be tested automatically, ensuring that the application behaves as expected. Using JUnit improves code quality by detecting errors early and makes it easier to verify changes during development.
 
 
-5. Inspect a supplied or self-created stack trace and identify the exception type, likely source, and next debugging step.
+Inspect a supplied or self-created stack trace and identify the exception type, likely source, and next debugging step.
    A runtime exception was intentionally created in the App class by passing a null array to the average() method.
 Code Used
 public class App {
